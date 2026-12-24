@@ -640,5 +640,49 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Poppins,syste
   wake();
 })();
 </script>
+  <script>
+(async function () {
+  const app = document.getElementById("app");
+  const before = () => app.querySelector(".player") || app.querySelector("footer");
+
+  // jam live + sapaan
+  const jam = document.createElement("div");
+  jam.className = "link";
+  jam.style.cssText = "justify-content:center;text-align:center;margin-top:22px";
+  jam.innerHTML = "<div><b style='font-size:2rem'></b><span></span></div>";
+  app.insertBefore(jam, before());
+  function tick() {
+    const d = new Date(), z = { timeZone: "Asia/Jakarta" };
+    const h = +d.toLocaleString("en-GB", { ...z, hour: "2-digit", hourCycle: "h23" });
+    const sapa = h < 4 ? "Begadang nih bradar?" : h < 11 ? "Pagi bradar" : h < 15 ? "Siang bradar" : h < 19 ? "Sore bradar" : "Malam bradar";
+    jam.querySelector("b").textContent = d.toLocaleTimeString("en-GB", z);
+    jam.querySelector("span").textContent = sapa + " (WIB)";
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // repo terbaru
+  try {
+    const r = await fetch("https://api.github.com/users/nyelwest/repos?sort=pushed&per_page=10");
+    if (!r.ok) return;
+    const repos = (await r.json()).filter(x => !x.fork && x.name !== "nyelwest").slice(0, 3);
+    if (!repos.length) return;
+    const judul = document.createElement("h2");
+    judul.textContent = "Project terbaru";
+    app.insertBefore(judul, before());
+    repos.forEach(x => {
+      const a = document.createElement("a");
+      a.className = "link";
+      a.href = x.html_url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = "<div class='ico'><i class='fa-brands fa-github'></i></div><div><b></b><span></span></div>";
+      a.querySelector("b").textContent = x.name;
+      a.querySelector("span").textContent = x.description || x.language || "Lihat repo";
+      app.insertBefore(a, before());
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
