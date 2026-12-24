@@ -739,5 +739,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Poppins,syste
   if (!audio.paused) p.classList.add("on");
 })();
 </script>
+  <style>
+#bg{filter:blur(14px) brightness(.8);transform:scale(1.1)}
+main{display:flex;flex-direction:column;padding-top:20px}
+.banner{height:200px;flex:none;border:0;border-radius:28px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.banner+.avatar{width:128px;height:128px;margin:-74px auto 0;border:3px solid rgba(255,255,255,.55);box-shadow:0 12px 36px rgba(0,0,0,.6)}
+h1{font-size:2.2rem;letter-spacing:-.02em;margin-top:14px}
+.banner{order:-6}.avatar{order:-5}h1{order:-4}.tag{order:-3}.socials{order:-2}
+.profile{order:-1;align-self:center}
+.player{order:-1;margin:0 0 14px}
+h2{text-transform:none;letter-spacing:0;font-size:.95rem;color:#fff;text-align:left}
+.link{border-radius:22px}
+</style>
 </body>
 </html>
