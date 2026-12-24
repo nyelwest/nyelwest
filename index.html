@@ -1,85 +1,22 @@
-/* Kotak aktivitas GitHub. Pasang di index.html, tepat di atas </body>:
-   <script src="github.js"></script>                                    */
-(async function () {
-  const USER = "nyelwest"; // username GitHub
-  const app = document.getElementById("app");
-  if (!app) return;
-
-  const css = document.createElement("style");
-  css.textContent = `
-.gh{margin-top:22px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left}
-.gh[hidden]{display:none}
-.gh a{color:inherit;font-weight:600;font-size:.9rem;text-decoration:none}
-.gh-scroll{overflow-x:auto;margin:10px 0 6px;padding-bottom:6px;scrollbar-width:thin}
-.gh-grid{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;width:max-content}
-.gh-grid i{border-radius:3px;background:rgba(255,255,255,.08);cursor:pointer}
-.gh-grid i[data-l="1"]{background:#0e4429}
-.gh-grid i[data-l="2"]{background:#006d32}
-.gh-grid i[data-l="3"]{background:#26a641}
-.gh-grid i[data-l="4"]{background:#39d353}
-.gh-grid i.sel{outline:2px solid #fff}
-.gh-info{color:var(--mute);font-size:.75rem;min-height:1.4em}
-.gh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
-.gh-stats b{display:block;font-size:1.15rem}
-.gh-stats span{color:var(--mute);font-size:.72rem}`;
-  document.head.append(css);
-
-  const box = document.createElement("section");
-  box.className = "gh";
-  box.hidden = true;
-  box.innerHTML = `<a target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> <span></span></a>
-<div class="gh-scroll"><div class="gh-grid"></div></div>
-<div class="gh-info">Ketuk kotaknya buat lihat tanggal</div>
-<div class="gh-stats"></div>`;
-  box.querySelector("a").href = "https://github.com/" + USER;
-  box.querySelector("a span").textContent = "Aktivitas @" + USER;
-  app.insertBefore(box, app.querySelector(".player") || app.querySelector("footer"));
-
-  try {
-    const res = await fetch("https://github-contributions-api.jogruber.de/v4/" + USER + "?y=last");
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const days = (await res.json()).contributions;
-    const grid = box.querySelector(".gh-grid");
-    const info = box.querySelector(".gh-info");
-    let total = 0, run = 0, best = 0;
-
-    days.forEach((d, i) => {
-      total += d.count;
-      run = d.count ? run + 1 : 0;
-      best = Math.max(best, run);
-      const cell = document.createElement("i");
-      cell.dataset.l = d.level;
-      const date = new Date(d.date + "T00:00:00");
-      cell.title = d.count + " kontribusi, " +
-        date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-      if (i === 0) cell.style.gridRowStart = date.getDay() + 1;
-      grid.append(cell);
-    });
-
-    // streak sekarang: hari ini yang masih kosong belum memutus streak
-    let now = 0, j = days.length - 1;
-    if (j >= 0 && !days[j].count) j--;
-    while (j >= 0 && days[j].count) { now++; j--; }
-
-    box.querySelector(".gh-stats").innerHTML = [
-      [total, "kontribusi setahun"],
-      [now, "hari streak sekarang"],
-      [best, "hari streak terlama"]
-    ].map(s => "<div><b>" + s[0] + "</b><span>" + s[1] + "</span></div>").join("");
-
-    grid.addEventListener("click", e => {
-      if (e.target === grid) return;
-      const old = grid.querySelector(".sel");
-      if (old) old.classList.remove("sel");
-      e.target.classList.add("sel");
-      info.textContent = e.target.title;
-    });
-
-    box.hidden = false;
-    const sc = box.querySelector(".gh-scroll");
-    const toEnd = () => { sc.scrollLeft = sc.scrollWidth; };
-    requestAnimationFrame(toEnd); // tampilkan minggu terbaru dulu
-  } catch (e) {
-    console.warn("Grafik GitHub gagal dimuat:", e);
-  }
-})();
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gabung index.html</title>
+<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:48px auto;padding:0 20px;background:#000;color:#fff}a{color:#39d353;display:block;margin-top:20px;font-size:1.2rem}</style></head>
+<body><h2>Pilih index.html lu</h2><input type="file" id="f" accept=".html"><p id="m"></p><a id="d" download="index.html" hidden>Download index.html baru</a>
+<script>
+const JS={"github.js": "/* Kotak aktivitas GitHub. Pasang di index.html, tepat di atas \u003c/body>:\n   \u003cscript src=\"github.js\">\u003c/script>                                    */\n(async function () {\n  const USER = \"nyelwest\"; // username GitHub\n  const app = document.getElementById(\"app\");\n  if (!app) return;\n\n  const css = document.createElement(\"style\");\n  css.textContent = `\n.gh{margin-top:22px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left}\n.gh[hidden]{display:none}\n.gh a{color:inherit;font-weight:600;font-size:.9rem;text-decoration:none}\n.gh-scroll{overflow-x:auto;margin:10px 0 6px;padding-bottom:6px;scrollbar-width:thin}\n.gh-grid{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;width:max-content}\n.gh-grid i{border-radius:3px;background:rgba(255,255,255,.08);cursor:pointer}\n.gh-grid i[data-l=\"1\"]{background:#0e4429}\n.gh-grid i[data-l=\"2\"]{background:#006d32}\n.gh-grid i[data-l=\"3\"]{background:#26a641}\n.gh-grid i[data-l=\"4\"]{background:#39d353}\n.gh-grid i.sel{outline:2px solid #fff}\n.gh-info{color:var(--mute);font-size:.75rem;min-height:1.4em}\n.gh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}\n.gh-stats b{display:block;font-size:1.15rem}\n.gh-stats span{color:var(--mute);font-size:.72rem}`;\n  document.head.append(css);\n\n  const box = document.createElement(\"section\");\n  box.className = \"gh\";\n  box.hidden = true;\n  box.innerHTML = `\u003ca target=\"_blank\" rel=\"noopener noreferrer\">\u003ci class=\"fa-brands fa-github\">\u003c/i> \u003cspan>\u003c/span>\u003c/a>\n\u003cdiv class=\"gh-scroll\">\u003cdiv class=\"gh-grid\">\u003c/div>\u003c/div>\n\u003cdiv class=\"gh-info\">Ketuk kotaknya buat lihat tanggal\u003c/div>\n\u003cdiv class=\"gh-stats\">\u003c/div>`;\n  box.querySelector(\"a\").href = \"https://github.com/\" + USER;\n  box.querySelector(\"a span\").textContent = \"Aktivitas @\" + USER;\n  app.insertBefore(box, app.querySelector(\".player\") || app.querySelector(\"footer\"));\n\n  try {\n    const res = await fetch(\"https://github-contributions-api.jogruber.de/v4/\" + USER + \"?y=last\");\n    if (!res.ok) throw new Error(\"HTTP \" + res.status);\n    const days = (await res.json()).contributions;\n    const grid = box.querySelector(\".gh-grid\");\n    const info = box.querySelector(\".gh-info\");\n    let total = 0, run = 0, best = 0;\n\n    days.forEach((d, i) => {\n      total += d.count;\n      run = d.count ? run + 1 : 0;\n      best = Math.max(best, run);\n      const cell = document.createElement(\"i\");\n      cell.dataset.l = d.level;\n      const date = new Date(d.date + \"T00:00:00\");\n      cell.title = d.count + \" kontribusi, \" +\n        date.toLocaleDateString(\"id-ID\", { day: \"numeric\", month: \"long\", year: \"numeric\" });\n      if (i === 0) cell.style.gridRowStart = date.getDay() + 1;\n      grid.append(cell);\n    });\n\n    // streak sekarang: hari ini yang masih kosong belum memutus streak\n    let now = 0, j = days.length - 1;\n    if (j >= 0 && !days[j].count) j--;\n    while (j >= 0 && days[j].count) { now++; j--; }\n\n    box.querySelector(\".gh-stats\").innerHTML = [\n      [total, \"kontribusi setahun\"],\n      [now, \"hari streak sekarang\"],\n      [best, \"hari streak terlama\"]\n    ].map(s => \"\u003cdiv>\u003cb>\" + s[0] + \"\u003c/b>\u003cspan>\" + s[1] + \"\u003c/span>\u003c/div>\").join(\"\");\n\n    grid.addEventListener(\"click\", e => {\n      if (e.target === grid) return;\n      const old = grid.querySelector(\".sel\");\n      if (old) old.classList.remove(\"sel\");\n      e.target.classList.add(\"sel\");\n      info.textContent = e.target.title;\n    });\n\n    box.hidden = false;\n    const sc = box.querySelector(\".gh-scroll\");\n    const toEnd = () => { sc.scrollLeft = sc.scrollWidth; };\n    requestAnimationFrame(toEnd); // tampilkan minggu terbaru dulu\n  } catch (e) {\n    console.warn(\"Grafik GitHub gagal dimuat:\", e);\n  }\n})();\n", "glass.js": "/* Tema kaca + slider volume membal. Pasang paling bawah, tepat di atas \u003c/body>:\n   \u003cscript src=\"glass.js\">\u003c/script>                                          */\n(function () {\n  const app = document.getElementById(\"app\");\n  if (!app) return;\n\n  const css = document.createElement(\"style\");\n  css.textContent = `\n:root{--line:rgba(255,255,255,.16);--mute:#c7c7cc;\n  --rim:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.3)}\nbody{font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Display\",Poppins,system-ui,sans-serif}\n#bg::after{background:rgba(0,0,0,.42)}\n.link,.player,.profile,.gh,.vol,.socials a,.views,#mute,#tglSnow{\n  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.1));\n  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);\n  box-shadow:var(--rim)}\n.link,.player,.gh{border-radius:24px}\n.link:hover,.link:focus-visible,.socials a:hover{background:rgba(255,255,255,.18)}\n.ico{border-radius:14px;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}\n.link,.socials a,#pbtn,#mute,#tglSnow{transition:transform .45s cubic-bezier(.3,1.8,.5,1),background .2s}\n.link:active,.socials a:active,#pbtn:active,#mute:active,#tglSnow:active{transform:scale(.94)!important}\n\n.vol{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 18px;border-radius:999px;border:1px solid var(--line)}\n.vol>i{width:18px;color:var(--mute)}\n.vs{position:relative;flex:1;height:44px;touch-action:none;cursor:pointer;outline:none}\n.vt{position:absolute;left:0;right:0;top:18px;height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}\n.vf{height:100%;background:#fff}\n.vk{position:absolute;top:9px;width:40px;height:26px;border-radius:99px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.35);will-change:transform;transition:background .2s,box-shadow .2s}\n.vs.on .vk{background:rgba(255,255,255,.08);\n  -webkit-backdrop-filter:blur(1px) brightness(1.3) saturate(200%);backdrop-filter:blur(1px) brightness(1.3) saturate(200%);\n  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 3px 3px 6px rgba(255,255,255,.45),inset -3px -3px 6px rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.35)}\n.vs:focus-visible .vk{outline:2px solid #fff;outline-offset:3px}`;\n  document.head.append(css);\n\n  if (typeof audio === \"undefined\" || !audio) return; // tanpa musik, tanpa slider\n\n  const box = document.createElement(\"div\");\n  box.className = \"vol\";\n  box.innerHTML = '\u003ci class=\"fa-solid fa-volume-low\">\u003c/i>\u003cdiv class=\"vs\" role=\"slider\" tabindex=\"0\" aria-label=\"Volume\" aria-valuemin=\"0\" aria-valuemax=\"100\">\u003cdiv class=\"vt\">\u003cdiv class=\"vf\">\u003c/div>\u003c/div>\u003cdiv class=\"vk\">\u003c/div>\u003c/div>\u003ci class=\"fa-solid fa-volume-high\">\u003c/i>';\n  app.insertBefore(box, app.querySelector(\"footer\"));\n\n  const s = box.querySelector(\".vs\"), track = box.querySelector(\".vt\"),\n        fill = box.querySelector(\".vf\"), knob = box.querySelector(\".vk\");\n  let target = audio.volume, pos = target, vel = 0, size = 1, sVel = 0,\n      over = 0, down = false, raf = 0, gain = null;\n\n  // iPhone mengabaikan audio.volume, jadi di sana volume diatur lewat Web Audio\n  const probe = new Audio();\n  probe.volume = 0.5;\n  const locked = probe.volume !== 0.5;\n\n  function setVolume(v) {\n    target = Math.max(0, Math.min(1, v));\n    audio.volume = target;\n    if (locked && typeof ctx !== \"undefined\" && ctx && analyser) {\n      if (!gain) {\n        gain = ctx.createGain();\n        analyser.disconnect();\n        analyser.connect(gain);\n        gain.connect(ctx.destination);\n      }\n      gain.gain.value = target;\n    }\n    s.setAttribute(\"aria-valuenow\", Math.round(target * 100));\n    wake();\n  }\n\n  // fisika pegas: posisi dan ukuran tombol mengejar target lalu membal\n  function frame() {\n    vel = (vel + (target - pos) * 0.18) * 0.7;\n    pos += vel;\n    const want = down ? 1.35 : 1;\n    sVel = (sVel + (want - size) * 0.2) * 0.68;\n    size += sVel;\n    if (!down) over *= 0.75;\n\n    const st = Math.min(Math.abs(vel) * 5, 0.45); // melar saat digeser cepat\n    knob.style.left = \"calc(\" + pos * 100 + \"% - \" + pos * 40 + \"px)\";\n    knob.style.transform = \"translateX(\" + over * 14 + \"px) scale(\" + size * (1 + st) + \",\" + size * (1 - st * 0.5) + \")\";\n    fill.style.width = Math.max(0, Math.min(1, pos)) * 100 + \"%\";\n    track.style.transformOrigin = over \u003c 0 ? \"right\" : \"left\";\n    track.style.transform = \"scale(\" + (1 + Math.abs(over) * 0.05) + \",\" + (1 - Math.abs(over) * 0.35) + \")\";\n\n    const moving = down || Math.abs(vel) + Math.abs(target - pos) + Math.abs(sVel) + Math.abs(want - size) + Math.abs(over) > 0.002;\n    raf = moving ? requestAnimationFrame(frame) : 0;\n  }\n  function wake() { if (!raf) raf = requestAnimationFrame(frame); }\n\n  function drag(e) {\n    const r = s.getBoundingClientRect();\n    const raw = (e.clientX - r.left - 20) / (r.width - 40);\n    over = raw > 1 ? Math.min((raw - 1) * 2, 1) : raw \u003c 0 ? Math.max(raw * 2, -1) : 0;\n    setVolume(raw);\n  }\n  function release() { down = false; s.classList.remove(\"on\"); wake(); }\n\n  s.addEventListener(\"pointerdown\", e => {\n    down = true;\n    s.classList.add(\"on\");\n    s.setPointerCapture(e.pointerId);\n    drag(e);\n  });\n  s.addEventListener(\"pointermove\", e => { if (down) drag(e); });\n  s.addEventListener(\"pointerup\", release);\n  s.addEventListener(\"pointercancel\", release);\n  s.addEventListener(\"keydown\", e => {\n    const step = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05 }[e.key];\n    if (step) { e.preventDefault(); setVolume(target + step); }\n  });\n\n  s.setAttribute(\"aria-valuenow\", Math.round(target * 100));\n  wake();\n})();\n"};
+document.getElementById("f").onchange=async e=>{
+  const file=e.target.files[0], m=document.getElementById("m"), d=document.getElementById("d");
+  d.hidden=true;
+  if(!file)return;
+  let t=await file.text();
+  if(t.includes("/* Kotak aktivitas GitHub")){m.textContent="File ini udah pernah digabung. Pakai index.html yang asli.";return;}
+  t=t.replace(/[ \t]*<script src="(github|glass)\.js"><\/script>\r?\n?/g,"");
+  const i=t.lastIndexOf("</body>");
+  if(i<0||!t.includes('id="app"')){m.textContent="Ini kayaknya bukan index.html web lu.";return;}
+  const add=Object.values(JS).map(s=>"<script>\n"+s.replace(/<\/script/gi,"<\\/script")+"<\/script>\n").join("");
+  d.href=URL.createObjectURL(new Blob([t.slice(0,i)+add+t.slice(i)],{type:"text/html"}));
+  d.hidden=false;
+  m.textContent="Beres. Download, terus timpa index.html yang lama.";
+};
+</script></body></html>
